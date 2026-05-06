@@ -8,26 +8,21 @@ A full-stack web application for tracking income/expenses, visualizing finances 
 
 ### Prerequisites
 - Node.js v16+
-- MongoDB (local) — [Install MongoDB Community](https://www.mongodb.com/try/download/community)
+- **No Database Required!** (Uses local lightweight JSON file storage)
 
 ### 1. Install Dependencies
 ```bash
 npm install
 ```
 
-### 2. Start MongoDB (in a separate terminal)
-```bash
-mongod
-```
-
-### 3. Start the Server
+### 2. Start the Server
 ```bash
 npm start
 # or for development with auto-reload:
 npm run dev
 ```
 
-### 4. Open Browser
+### 3. Open Browser
 Visit → **http://localhost:5000**
 
 ---
@@ -90,10 +85,15 @@ Finance Tracker/
 - ✅ Filter by type, category, date range
 - ✅ Pie, Bar, and Line charts (Chart.js)
 - ✅ Monthly budget with progress bar & warnings
+- ✅ **Predictive Budgeting** (forecasts your end-of-month spending)
+- ✅ **Savings Challenge** (gamified 'No-Spend Days' tracker)
+- ✅ **Automated Categorization** (auto-tags categories based on description keywords)
 - ✅ Smart Purchase Advisor (35+ products, no paid API)
 - ✅ Affordability check vs monthly budget
+- ✅ **UPI SMS Parser** (create transactions directly from bank texts)
 - ✅ Dark/Light mode toggle
-- ✅ Export transactions to CSV
+- ✅ Export & Import transactions via CSV
+- ✅ **Local Data Storage** (no external database setup needed)
 - ✅ Responsive design (mobile-friendly)
 
 ---
