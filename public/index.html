@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinanceIQ - Smart Finance Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Auth Screen -->
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-container">
+    <div class="auth-brand">
+      <div class="brand-logo">💎</div>
+      <h1>FinanceIQ</h1>
+      <p>Smart Personal Finance Tracker</p>
+    </div>
+    
+    <div class="auth-card" id="login-card">
+      <h2>Welcome Back</h2>
+      <p class="auth-sub">Sign in to continue</p>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="Enter your email">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password">
+      </div>
+      <div id="login-error" class="alert-error hidden"></div>
+      <button class="btn-primary" id="login-btn">Sign In</button>
+      <p class="auth-link">Don't have an account? <a href="#" id="show-register">Create one</a></p>
+    </div>
+
+    <div class="auth-card hidden" id="register-card">
+      <h2>Create Account</h2>
+      <p class="auth-sub">Start tracking your finances</p>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="Enter your email">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="Min 6 characters">
+      </div>
+      <div class="form-group">
+        <label>Monthly Budget (₹)</label>
+        <input type="number" id="reg-budget" placeholder="e.g. 50000">
+      </div>
+      <div id="reg-error" class="alert-error hidden"></div>
+      <button class="btn-primary" id="register-btn">Create Account</button>
+      <p class="auth-link">Already have an account? <a href="#" id="show-login">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="app" class="app hidden">
+  
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">💎 FinanceIQ</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-text">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="transactions">
+        <span class="nav-icon">💳</span>
+        <span class="nav-text">Transactions</span>
+      </a>
+      <a href="#" class="nav-item" data-page="analytics">
+        <span class="nav-icon">📈</span>
+        <span class="nav-text">Analytics</span>
+      </a>
+      <a href="#" class="nav-item" data-page="advisor">
+        <span class="nav-icon">🛍️</span>
+        <span class="nav-text">Purchase Advisor</span>
+      </a>
+      <a href="#" class="nav-item" data-page="budget">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-text">Budget</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="theme-toggle">🌙</button>
+      <button class="logout-btn" id="logout-btn">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Top Navbar -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <div class="page-title" id="page-title">Dashboard</div>
+      <div class="topbar-actions">
+        <button class="export-btn" id="export-btn">⬇ Export</button>
+        <div class="user-menu">
+          <div class="user-avatar" id="user-avatar">U</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Page -->
+    <section class="page active" id="page-dashboard">
+      <div class="greeting" id="greeting">Good morning!</div>
+      
+      <div class="stats-row">
+        <div class="stat-card balance">
+          <div class="stat-header">
+            <span class="stat-label">Total Balance</span>
+            <span class="stat-icon">💰</span>
+          </div>
+          <div class="stat-value" id="total-balance">₹0</div>
+        </div>
+        <div class="stat-card income">
+          <div class="stat-header">
+            <span class="stat-label">Total Income</span>
+            <span class="stat-icon">📥</span>
+          </div>
+          <div class="stat-value" id="total-income">₹0</div>
+        </div>
+        <div class="stat-card expense">
+          <div class="stat-header">
+            <span class="stat-label">Total Expenses</span>
+            <span class="stat-icon">📤</span>
+          </div>
+          <div class="stat-value" id="total-expense">₹0</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Spending by Category</h3>
+          </div>
+          <div class="chart-container">
+            <canvas id="pie-chart"></canvas>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Monthly Overview</h3>
+          </div>
+          <div class="chart-container">
+            <canvas id="bar-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Recent Transactions</h3>
+          <a href="#" class="view-all" data-page="transactions">View All →</a>
+        </div>
+        <div class="transactions-table" id="recent-txns">
+          <div class="empty-state">No transactions yet</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transactions Page -->
+    <section class="page" id="page-transactions">
+      <div class="page-header">
+        <h2>Transactions</h2>
+        <div class="header-actions">
+          <button class="btn-outline" id="csv-import-btn">📁 Import CSV</button>
+          <button class="btn-primary" id="add-txn-btn">+ Add Transaction</button>
+        </div>
+      </div>
+
+      <!-- SMS Parser Card -->
+      <div class="card sms-parser-card">
+        <div class="parser-header">
+          <h3>📱 Quick Add from UPI SMS</h3>
+          <p>Paste your UPI/Bank SMS to automatically create a transaction</p>
+        </div>
+        <div class="parser-input">
+          <textarea id="sms-input" placeholder="Paste SMS here...&#10;Example: ₹500 debited from your account via UPI to Amazon"></textarea>
+          <button class="btn-primary" id="parse-sms-btn">Analyze Transaction</button>
+        </div>
+        <div class="parser-result hidden" id="parser-result">
+          <div class="result-preview">
+            <div class="result-item"><span class="label">Amount:</span> <span class="value" id="parsed-amount">₹0</span></div>
+            <div class="result-item"><span class="label">Type:</span> <span class="value" id="parsed-type">-</span></div>
+            <div class="result-item"><span class="label">Category:</span> <span class="value" id="parsed-category">-</span></div>
+            <div class="result-item"><span class="label">Description:</span> <span class="value" id="parsed-desc">-</span></div>
+          </div>
+          <button class="btn-success" id="use-parsed-btn">✓ Use This Data</button>
+        </div>
+        <div class="parser-error hidden" id="parser-error"></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar">
+        <select id="filter-type" class="filter-select">
+          <option value="">All Types</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <select id="filter-category" class="filter-select">
+          <option value="">All Categories</option>
+          <optgroup label="Income">
+            <option>Salary</option><option>Freelance</option><option>Investment</option>
+            <option>Gift</option><option>Other Income</option>
+          </optgroup>
+          <optgroup label="Expense">
+            <option>Food</option><option>Travel</option><option>Bills</option>
+            <option>Shopping</option><option>Entertainment</option>
+            <option>Healthcare</option><option>Education</option>
+            <option>Rent</option><option>Utilities</option><option>Other Expense</option>
+          </optgroup>
+        </select>
+        <input type="date" id="filter-start" class="filter-select">
+        <input type="date" id="filter-end" class="filter-select">
+        <button class="btn-outline btn-sm" id="apply-filters">Filter</button>
+        <button class="btn-ghost btn-sm" id="clear-filters">Clear</button>
+      </div>
+
+      <div class="card">
+        <div class="transactions-list" id="transactions-list">
+          <div class="empty-state">No transactions found</div>
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </section>
+
+    <!-- Analytics Page -->
+    <section class="page" id="page-analytics">
+      <div class="page-header">
+        <h2>Analytics & Insights</h2>
+      </div>
+      <div class="analytics-grid">
+        <div class="card chart-card full-width">
+          <div class="card-header"><h3>Income vs Expenses (Last 6 Months)</h3></div>
+          <div class="chart-container-lg"><canvas id="analytics-bar-chart"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-header"><h3>Category Breakdown</h3></div>
+          <div class="chart-container"><canvas id="analytics-pie-chart"></canvas></div>
+        </div>
+        <div class="card chart-card full-width">
+          <div class="card-header"><h3>Spending Trend</h3></div>
+          <div class="chart-container-lg"><canvas id="analytics-line-chart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purchase Advisor Page -->
+    <section class="page" id="page-advisor">
+      <div class="page-header">
+        <h2>🛍️ Smart Purchase Advisor</h2>
+        <p class="page-subtitle">Compare prices across Amazon, Flipkart & Croma</p>
+      </div>
+
+      <div class="search-card">
+        <div class="search-input-wrap">
+          <input type="text" id="product-search" placeholder="Search products... e.g. iPhone 15, MacBook, PS5">
+          <button class="btn-primary" id="search-btn">🔍 Search</button>
+        </div>
+        <div class="search-hint">Try: iphone 15, macbook air, sony wh-1000xm5, ps5, kindle</div>
+        <div class="autocomplete hidden" id="autocomplete"></div>
+      </div>
+
+      <div class="advisor-result hidden" id="advisor-result">
+        <div class="best-deal-banner" id="best-deal-banner">
+          <span class="deal-label">🏆 Best Deal:</span>
+          <span class="deal-platform" id="best-platform"></span>
+          <span class="deal-price" id="best-price"></span>
+        </div>
+        <div class="price-comparison" id="price-cards"></div>
+        <div class="affordability-check hidden" id="affordability-msg"></div>
+      </div>
+
+      <div class="advisor-error hidden" id="advisor-error">
+        <div id="advisor-error-text"></div>
+        <div id="advisor-suggestions" class="suggestions-wrap hidden"></div>
+      </div>
+    </section>
+
+    <!-- Budget Page -->
+    <section class="page" id="page-budget">
+      <div class="page-header">
+        <h2>🎯 Budget Manager</h2>
+      </div>
+      <div class="budget-grid">
+        <div class="card budget-card">
+          <h3>Set Monthly Budget</h3>
+          <p>Define your spending limit for this month</p>
+          <div class="form-group">
+            <label>Monthly Budget (₹)</label>
+            <input type="number" id="budget-input" placeholder="e.g. 50000">
+          </div>
+          <button class="btn-primary" id="save-budget-btn">Save Budget</button>
+          <div class="budget-msg hidden" id="budget-msg"></div>
+        </div>
+        <div class="card budget-status">
+          <h3>This Month's Status</h3>
+          <div class="budget-stats">
+            <div class="budget-stat">
+              <span class="label">Budget</span>
+              <span class="value" id="b-budget">₹0</span>
+            </div>
+            <div class="budget-stat">
+              <span class="label">Spent</span>
+              <span class="value" id="b-spent">₹0</span>
+            </div>
+            <div class="budget-stat highlight">
+              <span class="label">Remaining</span>
+              <span class="value" id="b-remaining">₹0</span>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar" id="budget-progress"></div>
+          </div>
+          <div class="progress-label" id="budget-progress-label">0% used</div>
+          <div class="budget-warning hidden" id="budget-warning"></div>
+        </div>
+
+        <div class="card budget-card">
+          <h3>🔮 Predictive Budgeting</h3>
+          <p style="font-size: 0.85rem; color: var(--text2); margin-bottom: 1rem;">Based on your current spending habits this month</p>
+          <div class="budget-stat" style="margin-bottom: 1rem;">
+            <span class="label">Predicted End-of-Month Spending:</span>
+            <span class="value" id="b-predicted" style="font-size: 1.25rem;">₹0</span>
+          </div>
+          <div id="b-prediction-alert" class="alert hidden"></div>
+        </div>
+
+        <div class="card budget-status">
+          <h3>🏆 Savings Challenge</h3>
+          <p style="font-size: 0.85rem; color: var(--text2); margin-bottom: 1rem;">No-Spend Days Tracker (This Month)</p>
+          <div class="budget-stats">
+            <div class="budget-stat highlight">
+              <span class="label">Zero-Expense Days</span>
+              <span class="value" id="b-nospend" style="color: var(--green);">0 / 0</span>
+            </div>
+          </div>
+          <div class="progress-wrap" style="margin-top: 1rem;">
+            <div class="progress-bar" id="nospend-progress" style="background-color: var(--green);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Transaction Modal -->
+<div class="modal-overlay hidden" id="txn-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title">Add Transaction</h3>
+      <button class="modal-close" id="close-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Amount (₹)</label>
+          <input type="number" id="txn-amount" placeholder="0.00" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>Type</label>
+          <select id="txn-type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category</label>
+          <select id="txn-category">
+            <optgroup label="Income">
+              <option>Salary</option><option>Freelance</option><option>Investment</option>
+              <option>Gift</option><option>Other Income</option>
+            </optgroup>
+            <optgroup label="Expense">
+              <option>Food</option><option>Travel</option><option>Bills</option>
+              <option>Shopping</option><option>Entertainment</option>
+              <option>Healthcare</option><option>Education</option>
+              <option>Rent</option><option>Utilities</option><option>Other Expense</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="txn-date">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select id="txn-payment-method">
+            <option value="upi" selected>UPI</option>
+            <option value="card">Card</option>
+            <option value="cash">Cash</option>
+            <option value="bank">Bank Transfer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" id="txn-desc" placeholder="What was this for?">
+        </div>
+      </div>
+      <div class="alert-error hidden" id="txn-error"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" id="cancel-modal">Cancel</button>
+      <button class="btn-primary" id="save-txn-btn">Save Transaction</button>
+    </div>
+  </div>
+</div>
+
+<!-- CSV Import Modal -->
+<div class="modal-overlay hidden" id="csv-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📁 Import CSV</h3>
+      <button class="modal-close" id="close-csv-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="csv-format">
+        <h4>Expected Format:</h4>
+        <code>amount,type,category,date,description,paymentMethod</code>
+      </div>
+      <div class="form-group">
+        <label>Paste CSV Data</label>
+        <textarea id="csv-text" rows="6" placeholder="amount,type,category,date,description,paymentMethod&#10;500,expense,Food,2026-05-03,Lunch,upi"></textarea>
+      </div>
+      <div class="csv-preview hidden" id="csv-preview">
+        <p>Found <span id="csv-count">0</span> transactions</p>
+      </div>
+      <div class="alert-error hidden" id="csv-error"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" id="cancel-csv">Cancel</button>
+      <button class="btn-outline" id="preview-csv-btn">Preview</button>
+      <button class="btn-primary hidden" id="import-csv-btn">Import</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
