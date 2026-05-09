@@ -1,6 +1,6 @@
 # 💎 FinanceIQ — Smart Personal Finance Tracker
 
-A full-stack web application for tracking income/expenses, visualizing finances with charts, and getting smart purchase advice across Amazon, Flipkart & Croma.
+A full-stack web application for tracking income/expenses, visualizing finances with charts, and getting smart purchase advice across major shopping platforms.
 
 ---
 
@@ -37,6 +37,7 @@ Finance Tracker/
 │   └── js/
 │       ├── api.js          # Backend API calls
 │       ├── charts.js       # Chart.js wrappers
+│       ├── ambient.js      # Animated background
 │       └── app.js          # Main application logic
 ├── server/
 │   ├── models/
@@ -71,6 +72,7 @@ Finance Tracker/
 | POST | `/api/transactions` | Create transaction |
 | PUT | `/api/transactions/:id` | Update transaction |
 | DELETE | `/api/transactions/:id` | Delete transaction |
+| DELETE | `/api/transactions/all` | Delete all transactions for current user |
 | GET | `/api/transactions/summary` | Dashboard stats + chart data |
 | GET | `/api/products/search?q=iphone` | Price comparison |
 | GET | `/api/products/list` | All available products |
@@ -80,20 +82,21 @@ Finance Tracker/
 ## 🎨 Features
 
 - ✅ JWT Authentication (Signup/Login)
-- ✅ Dashboard with balance, income, expense cards
-- ✅ Add/Edit/Delete transactions
+- ✅ Neon glass UI with animated 3D-style falling coins background
+- ✅ Dashboard with balance, income, expense cards and recent transactions
+- ✅ Add/Edit/Delete transactions + bulk delete
 - ✅ Filter by type, category, date range
 - ✅ Pie, Bar, and Line charts (Chart.js)
 - ✅ Monthly budget with progress bar & warnings
-- ✅ **Predictive Budgeting** (forecasts your end-of-month spending)
-- ✅ **Savings Challenge** (gamified 'No-Spend Days' tracker)
-- ✅ **Automated Categorization** (auto-tags categories based on description keywords)
-- ✅ Smart Purchase Advisor (35+ products, no paid API)
+- ✅ Predictive Budgeting (forecasts your end-of-month spending)
+- ✅ Savings Challenge (No-Spend Days tracker)
+- ✅ Automated Categorization (auto-tags categories based on description keywords)
+- ✅ Smart Purchase Advisor with expanded catalog (fashion, jewelry, baby care, stationery, home, and more)
 - ✅ Affordability check vs monthly budget
-- ✅ **UPI SMS Parser** (create transactions directly from bank texts)
+- ✅ UPI SMS Parser (create transactions directly from bank texts)
 - ✅ Dark/Light mode toggle
 - ✅ Export & Import transactions via CSV
-- ✅ **Local Data Storage** (no external database setup needed)
+- ✅ Local Data Storage (no external database setup needed)
 - ✅ Responsive design (mobile-friendly)
 
 ---
@@ -102,7 +105,6 @@ Finance Tracker/
 
 ```
 PORT=5000
-MONGODB_URI=mongodb://localhost:27017/finance-tracker
 JWT_SECRET=your_secret_key_here
 JWT_EXPIRE=30d
 ```
@@ -111,4 +113,4 @@ JWT_EXPIRE=30d
 
 ## 🛍️ Supported Products (Purchase Advisor)
 
-iphone 13/14/15, samsung galaxy s23/s24, oneplus 12, macbook air m2, macbook pro m3, dell xps 15, sony wh-1000xm5, airpods pro 2, ps5, xbox series x, nintendo switch oled, samsung 65 inch 4k tv, lg oled 55 inch, kindle paperwhite, apple watch series 9, ipad pro 12.9, and many more!
+Includes electronics, laptops, audio, TVs, gaming, fashion, jewelry, baby care, stationery, home appliances, kitchen, sports, books, toys, automotive, pet supplies, and grocery essentials.
