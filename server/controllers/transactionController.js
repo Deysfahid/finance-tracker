@@ -81,6 +81,14 @@ const deleteTransaction = (req, res) => {
   } catch (e) { res.status(500).json({ success: false, message: e.message }); }
 };
 
+// DELETE /api/transactions/all
+const deleteAllTransactions = (req, res) => {
+  try {
+    const deleted = DB.deleteMany('transactions', t => t.userId === req.user._id);
+    res.json({ success: true, message: 'All transactions deleted', deleted });
+  } catch (e) { res.status(500).json({ success: false, message: e.message }); }
+};
+
 // GET /api/transactions/summary
 const getSummary = (req, res) => {
   try {
@@ -141,4 +149,4 @@ const getSummary = (req, res) => {
   } catch (e) { res.status(500).json({ success: false, message: e.message }); }
 };
 
-module.exports = { getTransactions, createTransaction, updateTransaction, deleteTransaction, getSummary };
+module.exports = { getTransactions, createTransaction, updateTransaction, deleteTransaction, deleteAllTransactions, getSummary };

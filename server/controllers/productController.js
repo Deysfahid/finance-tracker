@@ -83,6 +83,15 @@ const MOCK_PRODUCTS = {
   "nike air max": { amazon: 8999, flipkart: 8499, croma: 9000, myntra: 8699, tatacliq: 8750, category: "Fashion" },
   "puma rs-x": { amazon: 6999, flipkart: 6499, croma: 7000, myntra: 6799, tatacliq: 6850, category: "Fashion" },
   "adidas ultraboost": { amazon: 15999, flipkart: 14999, croma: 16000, myntra: 15499, tatacliq: 15500, category: "Fashion" },
+  "men's cotton shirt": { amazon: 899, flipkart: 799, croma: null, myntra: 849, tatacliq: 829, category: "Fashion" },
+  "women's kurti": { amazon: 799, flipkart: 699, croma: null, myntra: 749, tatacliq: 729, category: "Fashion" },
+  "unisex hoodie": { amazon: 1399, flipkart: 1299, croma: null, myntra: 1349, tatacliq: 1329, category: "Fashion" },
+  "denim jeans": { amazon: 1599, flipkart: 1499, croma: null, myntra: 1549, tatacliq: 1529, category: "Fashion" },
+  "running shoes": { amazon: 2999, flipkart: 2799, croma: null, myntra: 2899, tatacliq: 2849, category: "Fashion" },
+  "formal shoes": { amazon: 2499, flipkart: 2299, croma: null, myntra: 2399, tatacliq: 2349, category: "Fashion" },
+  "sneakers": { amazon: 2199, flipkart: 1999, croma: null, myntra: 2099, tatacliq: 2050, category: "Fashion" },
+  "handbag": { amazon: 1799, flipkart: 1699, croma: null, myntra: 1749, tatacliq: 1729, category: "Fashion" },
+  "backpack": { amazon: 1499, flipkart: 1399, croma: null, myntra: 1449, tatacliq: 1429, category: "Fashion" },
   
   // E-Readers & Accessories
   "kindle paperwhite": { amazon: 13999, flipkart: 13499, croma: null, myntra: 13799, tatacliq: 13600, category: "E-Readers" },
@@ -91,6 +100,63 @@ const MOCK_PRODUCTS = {
   "logitech mx keys": { amazon: 7995, flipkart: 7499, croma: 8000, myntra: 7795, tatacliq: 7850, category: "Accessories" },
   "samsung ssd 1tb": { amazon: 7999, flipkart: 7499, croma: 8200, myntra: 7799, tatacliq: 7850, category: "Storage" },
   "wd my passport 2tb": { amazon: 5499, flipkart: 5199, croma: 5600, myntra: 5399, tatacliq: 5450, category: "Storage" },
+
+  // Beauty & Personal Care
+  "perfume 100ml": { amazon: 1999, flipkart: 1899, croma: null, myntra: 1949, tatacliq: 1929, category: "Beauty" },
+  "face wash 150ml": { amazon: 349, flipkart: 329, croma: null, myntra: 339, tatacliq: 335, category: "Beauty" },
+  "hair dryer": { amazon: 1299, flipkart: 1199, croma: 1350, myntra: 1249, tatacliq: 1230, category: "Beauty" },
+  "trimmer": { amazon: 1499, flipkart: 1399, croma: 1550, myntra: 1449, tatacliq: 1429, category: "Beauty" },
+
+  // Home & Furniture
+  "office chair": { amazon: 6999, flipkart: 6499, croma: 7200, myntra: 6799, tatacliq: 6699, category: "Furniture" },
+  "sofa 3 seater": { amazon: 21999, flipkart: 20999, croma: 22500, myntra: 21499, tatacliq: 21200, category: "Furniture" },
+  "queen mattress": { amazon: 12999, flipkart: 11999, croma: 13200, myntra: 12499, tatacliq: 12300, category: "Furniture" },
+  "study table": { amazon: 4999, flipkart: 4599, croma: 5200, myntra: 4899, tatacliq: 4750, category: "Furniture" },
+
+  // Kitchen
+  "mixer grinder": { amazon: 2999, flipkart: 2799, croma: 3100, myntra: 2899, tatacliq: 2850, category: "Kitchen" },
+  "pressure cooker 5l": { amazon: 1999, flipkart: 1899, croma: 2100, myntra: 1950, tatacliq: 1929, category: "Kitchen" },
+  "non stick cookware set": { amazon: 2499, flipkart: 2299, croma: 2600, myntra: 2399, tatacliq: 2350, category: "Kitchen" },
+
+  // Sports & Fitness
+  "cricket bat": { amazon: 1499, flipkart: 1399, croma: null, myntra: 1449, tatacliq: 1429, category: "Sports" },
+  "football": { amazon: 899, flipkart: 799, croma: null, myntra: 849, tatacliq: 829, category: "Sports" },
+  "yoga mat": { amazon: 699, flipkart: 649, croma: null, myntra: 679, tatacliq: 669, category: "Sports" },
+  "dumbbell set": { amazon: 2499, flipkart: 2299, croma: null, myntra: 2399, tatacliq: 2350, category: "Sports" },
+
+  // Books & Stationery
+  "self help book": { amazon: 399, flipkart: 349, croma: null, myntra: 379, tatacliq: 365, category: "Books" },
+  "notebook set": { amazon: 299, flipkart: 279, croma: null, myntra: 289, tatacliq: 285, category: "Books" },
+  "ball pens pack": { amazon: 199, flipkart: 179, croma: null, myntra: 189, tatacliq: 185, category: "Stationery" },
+  "gel pens pack": { amazon: 249, flipkart: 229, croma: null, myntra: 239, tatacliq: 235, category: "Stationery" },
+  "a4 paper 500 sheets": { amazon: 329, flipkart: 309, croma: null, myntra: 319, tatacliq: 315, category: "Stationery" },
+  "stapler": { amazon: 199, flipkart: 179, croma: null, myntra: 189, tatacliq: 185, category: "Stationery" },
+  "desk organizer": { amazon: 349, flipkart: 329, croma: null, myntra: 339, tatacliq: 335, category: "Stationery" },
+
+  // Toys & Games
+  "lego classic set": { amazon: 1999, flipkart: 1899, croma: null, myntra: 1949, tatacliq: 1929, category: "Toys" },
+  "remote control car": { amazon: 1299, flipkart: 1199, croma: null, myntra: 1249, tatacliq: 1230, category: "Toys" },
+
+  // Jewelry & Accessories
+  "silver ring": { amazon: 1499, flipkart: 1399, croma: null, myntra: 1449, tatacliq: 1429, category: "Jewelry" },
+  "gold plated necklace": { amazon: 1999, flipkart: 1899, croma: null, myntra: 1949, tatacliq: 1929, category: "Jewelry" },
+  "stud earrings": { amazon: 799, flipkart: 749, croma: null, myntra: 769, tatacliq: 759, category: "Jewelry" },
+  "bracelet": { amazon: 699, flipkart: 649, croma: null, myntra: 679, tatacliq: 665, category: "Jewelry" },
+
+  // Baby Care
+  "baby diapers pack": { amazon: 999, flipkart: 949, croma: null, myntra: 979, tatacliq: 965, category: "Baby Care" },
+  "baby wipes 72": { amazon: 299, flipkart: 279, croma: null, myntra: 289, tatacliq: 285, category: "Baby Care" },
+  "baby lotion 200ml": { amazon: 349, flipkart: 329, croma: null, myntra: 339, tatacliq: 335, category: "Baby Care" },
+  "baby shampoo 200ml": { amazon: 299, flipkart: 279, croma: null, myntra: 289, tatacliq: 285, category: "Baby Care" },
+  "baby stroller": { amazon: 6999, flipkart: 6499, croma: null, myntra: 6799, tatacliq: 6699, category: "Baby Care" },
+
+  // Automotive
+  "car vacuum cleaner": { amazon: 1499, flipkart: 1399, croma: 1550, myntra: 1449, tatacliq: 1429, category: "Automotive" },
+  "bike helmet": { amazon: 1999, flipkart: 1899, croma: 2100, myntra: 1949, tatacliq: 1929, category: "Automotive" },
+
+  // Pet Supplies
+  "dog food 3kg": { amazon: 999, flipkart: 949, croma: null, myntra: 979, tatacliq: 965, category: "Pet Supplies" },
+  "cat litter 5kg": { amazon: 699, flipkart: 649, croma: null, myntra: 679, tatacliq: 665, category: "Pet Supplies" },
   
   // 10-Min Delivery - Grocery Apps
   "blinkit": { blinkit: 0, zepto: 0, dunzo: 0, category: "Quick Commerce" },

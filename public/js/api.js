@@ -35,6 +35,7 @@ const Api = {
   createTransaction: (payload) => Api.request('POST', '/transactions', payload),
   updateTransaction: (id, payload) => Api.request('PUT', `/transactions/${id}`, payload),
   deleteTransaction: (id) => Api.request('DELETE', `/transactions/${id}`),
+  deleteAllTransactions: () => Api.request('DELETE', '/transactions/all'),
 
   // Products
   searchProduct: (q) => Api.request('GET', `/products/search?q=${encodeURIComponent(q)}`),

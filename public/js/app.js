@@ -34,6 +34,13 @@ function greeting() {
   return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 }
 
+function updateGreeting() {
+  const el = $('greeting');
+  if (!el) return;
+  const firstName = currentUser?.name?.trim().split(' ')[0] || 'there';
+  el.textContent = `${greeting()}, ${firstName}! 👋`;
+}
+
 const categoryEmoji = {
   Salary:'💼', Freelance:'💻', Investment:'📈', Gift:'🎁', 'Other Income':'💰',
   Food:'🍔', Travel:'✈️', Bills:'🧾', Shopping:'🛍️', Entertainment:'🎬',
@@ -53,7 +60,7 @@ function showApp() {
   $('auth-screen').classList.add('hidden');
   $('app').classList.remove('hidden');
   $('user-avatar').textContent = (currentUser?.name?.[0] || 'U').toUpperCase();
-  $('greeting-text').textContent = `${greeting()}, ${currentUser?.name?.split(' ')[0]}! 👋`;
+  updateGreeting();
   navigateTo('dashboard');
   loadProductList();
 }
@@ -154,7 +161,7 @@ async function loadDashboard() {
 async function loadRecentTransactions() {
   try {
     const { transactions } = await Api.getTransactions({ limit: 5 });
-    renderTransactionList('recent-list', transactions);
+    renderTransactionList('recent-txns', transactions);
   } catch (e) { console.error(e); }
 }
 
@@ -188,7 +195,7 @@ function renderTransactionList(containerId, list, withActions = false) {
   const container = $(containerId);
   if (!list?.length) { container.innerHTML = '<div class="empty-state">No transactions found.</div>'; return; }
   container.innerHTML = list.map(t => `
-    <div class="txn-item" data-id="${t._id}">
+    <div class="txn-row" data-id="${t._id}">
       <div class="txn-icon ${t.type}">${categoryEmoji[t.category] || (t.type==='income'?'📥':'📤')}</div>
       <div class="txn-info">
         <div class="txn-desc">${t.description || t.category}</div>
@@ -196,8 +203,8 @@ function renderTransactionList(containerId, list, withActions = false) {
       </div>
       <span class="txn-amount ${t.type}">${t.type==='income'?'+':'-'}${fmt(t.amount)}</span>
       ${withActions ? `<div class="txn-actions">
-        <button class="btn-icon" onclick="openEditModal('${t._id}')" title="Edit">✏️</button>
-        <button class="btn-icon" onclick="deleteTransaction('${t._id}')" title="Delete">🗑️</button>
+        <button class="txn-btn" onclick="openEditModal('${t._id}')" title="Edit">✏️</button>
+        <button class="txn-btn" onclick="deleteTransaction('${t._id}')" title="Delete">🗑️</button>
       </div>` : ''}
     </div>`).join('');
 }
@@ -209,6 +216,12 @@ function renderPagination(total, current) {
   el.innerHTML = Array.from({ length: pages }, (_, i) =>
     `<button class="page-btn ${i+1===current?'active':''}" onclick="loadTransactions(${i+1})">${i+1}</button>`
   ).join('');
+}
+
+function refreshAfterTransactionChange({ resetPage = false } = {}) {
+  const pageToLoad = resetPage ? 1 : txnPage;
+  if (currentPage === 'transactions') loadTransactions(pageToLoad);
+  if (currentPage === 'dashboard') loadDashboard();
 }
 
 /* ── ADD / EDIT TRANSACTION ── */
@@ -247,7 +260,7 @@ $('save-txn-btn').addEventListener('click', async () => {
     else await Api.createTransaction(payload);
     $('txn-modal').classList.add('hidden');
     toast(editingTxnId ? 'Transaction updated!' : 'Transaction added!');
-    loadTransactions(txnPage);
+    refreshAfterTransactionChange();
   } catch (e) {
     showAlert('txn-error', e.message);
   } finally { $('save-txn-btn').textContent = 'Save Transaction'; }
@@ -258,9 +271,21 @@ window.deleteTransaction = async (id) => {
   try {
     await Api.deleteTransaction(id);
     toast('Transaction deleted', 'error');
-    loadTransactions(txnPage);
+    refreshAfterTransactionChange();
   } catch (e) { toast(e.message, 'error'); }
 };
+
+const deleteAllBtn = $('delete-all-btn');
+if (deleteAllBtn) {
+  deleteAllBtn.addEventListener('click', async () => {
+    if (!confirm('Delete ALL transactions? This cannot be undone.')) return;
+    try {
+      await Api.deleteAllTransactions();
+      toast('All transactions deleted', 'error');
+      refreshAfterTransactionChange({ resetPage: true });
+    } catch (e) { toast(e.message, 'error'); }
+  });
+}
 
 /* ── ANALYTICS ── */
 async function loadAnalytics() {

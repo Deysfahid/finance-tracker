@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FinanceIQ - Smart Finance Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
 </head>
 <body>
+
+<canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
 <!-- Auth Screen -->
 <div id="auth-screen" class="auth-screen">
@@ -176,6 +178,7 @@
         <h2>Transactions</h2>
         <div class="header-actions">
           <button class="btn-outline" id="csv-import-btn">📁 Import CSV</button>
+          <button class="btn-outline btn-danger-outline" id="delete-all-btn">🗑️ Delete All</button>
           <button class="btn-primary" id="add-txn-btn">+ Add Transaction</button>
         </div>
       </div>
@@ -457,6 +460,7 @@
 
 <script src="js/api.js"></script>
 <script src="js/charts.js"></script>
+<script src="js/ambient.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

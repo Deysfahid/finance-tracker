@@ -72,6 +72,16 @@ const DB = {
     return docs.length !== filtered.length;
   },
 
+  deleteMany(collection, predicate) {
+    const docs = readCollection(collection);
+    const filtered = typeof predicate === 'function'
+      ? docs.filter(d => !predicate(d))
+      : docs.filter(d => !matchQuery(d, predicate));
+    const deleted = docs.length - filtered.length;
+    writeCollection(collection, filtered);
+    return deleted;
+  },
+
   count(collection, query = {}) {
     return this.find(collection, query).length;
   }
